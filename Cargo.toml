@@ -1,0 +1,42 @@
+[package]
+name = "rustynotes-decrypt"
+version = "1.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "RustyNotes+ Decrypt: the free command-line tool and age plugin for RustyNotes+ encrypted files"
+homepage = "https://rustynotes.net"
+repository = "https://github.com/WolfByteWorks/rustynotes-decrypt"
+publish = false
+
+[lib]
+name = "rustynotes_decrypt"
+
+# One program under two names: rndecrypt for people, age-plugin-rustynotes for the age tool.
+[[bin]]
+name = "rndecrypt"
+path = "src/bin/rndecrypt.rs"
+
+[[bin]]
+name = "age-plugin-rustynotes"
+path = "src/bin/age-plugin-rustynotes.rs"
+
+[dependencies]
+# Pinned: the age crates are pre-1.0; interop is tested against the Go age tool.
+age = { version = "=0.13.0", features = ["armor"] }
+age-core = "=0.13.0"
+age-plugin = "0.8"
+# ML-KEM-1024 keys are built from the same parts age uses for its own hybrid keys.
+hpke = { version = "0.15", default-features = false, features = ["alloc", "chacha", "mlkem"] }
+rand = "0.10"
+base64 = "0.23"
+bech32 = "0.12"
+zeroize = "1"
+# Hidden typing for the key backup password.
+rpassword = "7"
+
+[target.'cfg(windows)'.build-dependencies]
+# The RustyNotes+ icon and version details in the Windows .exe.
+tauri-winres = "0.3"
+
+[dev-dependencies]
+tempfile = "3"
